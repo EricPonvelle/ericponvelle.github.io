@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Ponvelle</title>
+<meta name="description" content="Eric Ponvelle, principal technical writer. Documentation for Red Hat OpenShift Service on AWS, writing samples, and pull requests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<!--
+  DRAFT v5, launch-ready (2026-12-27). Anything marked class="todo" still needs Eric's input.
+  Search for "todo" before publishing; none should remain.
+  Design idea: every claim on the page sits next to the link that proves it (the green-ruled
+  notes in the right margin). Eric tests everything he writes; the page does the same.
+-->
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #1d2633;
+    --muted: #5a6472;
+    --rule: #dce1e6;
+    --link: #1f4f8a;
+    --verified: #2e7d4f;
+    --todo: #9a6700;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #13181f;
+      --ink: #e6eaee;
+      --muted: #9aa4b1;
+      --rule: #2a323c;
+      --link: #8ab4f0;
+      --verified: #5bbf85;
+      --todo: #e3b341;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #13181f; --ink: #e6eaee; --muted: #9aa4b1; --rule: #2a323c;
+    --link: #8ab4f0; --verified: #5bbf85; --todo: #e3b341;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Literata", Georgia, "Times New Roman", serif;
+    font-optical-sizing: auto;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+  .page { max-width: 64rem; margin: 0 auto; padding: 4.5rem 1.5rem 4rem; }
+
+  /* Header */
+  .intro { max-width: 40rem; margin-bottom: 3.5rem; }
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    margin: 0 0 1.25rem;
+  }
+  .lede { font-size: 1.3rem; line-height: 1.5; margin: 0 0 1.5rem; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
+
+  /* Sections */
+  section { border-top: 1px solid var(--rule); padding-top: 2rem; margin-top: 3rem; }
+  h2 { font-size: 1.4rem; font-weight: 600; line-height: 1.25; margin: 0 0 1.25rem; }
+
+  /* Claim + proof rows: the page's one structural idea */
+  .claim {
+    display: grid;
+    grid-template-columns: minmax(0, 38rem) minmax(12rem, 1fr);
+    gap: 0.75rem 3rem;
+    margin-bottom: 1.5rem;
+  }
+  .claim p { margin: 0; }
+  .proof {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--muted);
+    border-left: 2px solid var(--verified);
+    padding: 0.1rem 0 0.1rem 0.9rem;
+    align-self: start;
+  }
+  .proof a { font-style: normal; }
+
+  /* Lists of samples and PRs */
+  .items { list-style: none; margin: 0; padding: 0; max-width: 40rem; }
+  .items li { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  .items li:last-child { border-bottom: 0; }
+  .items a { font-weight: 600; }
+  .items .what { display: block; color: var(--muted); font-size: 1rem; margin-top: 0.2rem; }
+  .items .what a { font-weight: 400; }
+  .more { margin: 1rem 0 0; }
+
+  /* Experience is a real sequence, so it reads as a timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; max-width: 40rem; }
+  .timeline li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: 0.55rem 0; }
+  .timeline .when { color: var(--muted); font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .timeline .role { margin: 0; }
+  .timeline .org { color: var(--muted); }
+
+  .plain { max-width: 40rem; margin: 0; }
+
+  /* Draft placeholders. Remove every one before publishing. */
+  .todo {
+    color: var(--todo);
+    border: 1px dashed var(--todo);
+    padding: 0.05rem 0.35rem;
+    border-radius: 3px;
+    font-style: normal;
+  }
+
+  footer { margin-top: 4rem; color: var(--muted); font-size: 0.95rem; }
+
+  @media (max-width: 760px) {
+    .page { padding: 3rem 1rem 3rem; }
+    .claim { grid-template-columns: 1fr; margin-bottom: 1.75rem; }
+    .timeline li { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="intro">
+    <h1>Eric Ponvelle</h1>
+    <p class="lede">I'm a principal technical writer at Red Hat. I write the documentation for Red Hat OpenShift Service on AWS (ROSA), and I run every procedure on a production-grade cluster before it ships.</p>
+    <ul class="contact">
+      <li><a href="resume.pdf">Résumé (PDF)</a></li>
+      <li><a href="https://github.com/EricPonvelle">GitHub</a></li>
+      <li><a href="mailto:eric@ericponvelle.com">eric@ericponvelle.com</a></li>
+    </ul>
+  </header>
+
+  <section aria-labelledby="work">
+    <h2 id="work">What I work on</h2>
+
+    <div class="claim">
+      <p>Most of my writing covers installing ROSA clusters, networking, and identity. I wrote the guides to creating ROSA clusters with Terraform and the documentation for clusters that use external OpenID Connect (OIDC) authentication. I work from the <code>rosa</code> command line, Terraform, and the web console.</p>
+      <p class="proof">Published: <a href="https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/install-create_a_default_red_hat_openshift_service_on_aws__classic_architecture_red_hat_openshift_service_on_awsred_hat_openshift_dedicated_cluster_using_terraform">Create a default ROSA cluster using Terraform</a>. Source: <a href="https://github.com/openshift/openshift-docs/pull/77311">pull request #77311</a></p>
+    </div>
+
+    <div class="claim">
+      <p>When ROSA added hosted control planes (HCP), I started its documentation and rewrote tutorials and pages for the new architecture. Later, when splitting HCP content from ROSA Classic needed an owner, I took it over: I created the migration branch, set up a private preview so nothing went live early, and merged the split.</p>
+      <p class="proof">Where it began: <a href="https://github.com/openshift/openshift-docs/pull/55565">#55565</a>. Where it landed: <a href="https://github.com/openshift/openshift-docs/pull/83559">#83559</a></p>
+    </div>
+
+    <div class="claim">
+      <p>I led 7 writers and a content strategist through Red Hat's move from AsciiDoc to DITA. We reviewed 28 categories of content, more than 1,000 pages, and hit every deadline. I scoped the work, assigned writers, tracked it on a JIRA dashboard, and converted files myself with scripts and AI agents.</p>
+      <p class="proof">The record: <a href="https://github.com/openshift/openshift-docs/pulls?q=is%3Apr+author%3AEricPonvelle+is%3Amerged">490 merged pull requests to openshift-docs</a></p>
+    </div>
+
+    <div class="claim">
+      <p>I use Claude, Gemini, and Cursor to update docs across many files, review and test my own work, and write sharper JIRA tickets. When a task repeats, I have AI write a script for it, so routine work runs without spending tokens.</p>
+      <!-- Add a proof note here once the AI script repositories are public:
+      <p class="proof">Examples: <a href="https://github.com/EricPonvelle/REPO">REPO</a></p> -->
+    </div>
+  </section>
+
+  <section aria-labelledby="samples">
+    <h2 id="samples">Writing samples</h2>
+    <ul class="items">
+      <li>
+        <a href="https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/install-create_a_default_red_hat_openshift_service_on_aws__classic_architecture_red_hat_openshift_service_on_awsred_hat_openshift_dedicated_cluster_using_terraform">Create a default Red Hat OpenShift Service on AWS cluster using Terraform</a>
+        <span class="what">I wrote this. It creates a cluster from a Terraform template with the default options.</span>
+      </li>
+      <li>
+        <a href="https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/install-create_a_red_hat_openshift_service_on_aws_cluster_that_uses_external_authentication">Create a Red Hat OpenShift Service on AWS cluster that uses external authentication</a>
+        <span class="what">I wrote this. Later revisions condensed my provider-by-provider OIDC sections; <a href="https://github.com/openshift/openshift-docs/pull/73839">pull request #73839</a> shows the original.</span>
+      </li>
+      <li>
+        <a href="https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/get_started-rosa_protect_application_workloads_by_using_aws_waf_and_amazon_cloudfront">Tutorial: Protect application workloads by using AWS WAF and Amazon CloudFront</a>
+        <span class="what">I turned rough SRE tutorial notes into this published, on-brand tutorial.</span>
+      </li>
+      <li>
+        <a href="https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/reference-rosa_by_example_content">ROSA CLI command reference</a>
+        <span class="what">Generated from the code, then cleaned up by my team and me for each <code>rosa</code> release. I also review and approve the ROSA CLI changelogs.</span>
+      </li>
+      <li>
+        <a href="https://docs.redhat.com/en/documentation/red_hat_openshift_service_on_aws/current/networking-configure_a_cluster_wide_proxy_intro">Configure a cluster-wide proxy</a>
+        <span class="what">Another writer's page that I revised substantially.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="prs">
+    <h2 id="prs">Selected pull requests</h2>
+    <ul class="items">
+      <li>
+        <a href="https://github.com/openshift/openshift-docs/pull/83559">#83559: Integrates the ROSA with HCP migration back into the main branch</a>
+        <span class="what">October 2024. The HCP and ROSA Classic content split that I took over and merged.</span>
+      </li>
+      <li>
+        <a href="https://github.com/openshift/openshift-docs/pull/73839">#73839: Documentation for ROSA with HCP clusters that use external auth for OIDC</a>
+        <span class="what">March 2024. A new feature, including the <code>rosa</code> commands to create, list, and delete external auth providers.</span>
+      </li>
+      <li>
+        <a href="https://github.com/openshift/openshift-docs/pull/77311">#77311: Updates to Terraform files</a>
+        <span class="what">June 2024. Updated the Terraform docs for ROSA Classic and added Terraform docs for ROSA with HCP.</span>
+      </li>
+    </ul>
+    <p class="more"><a href="https://github.com/openshift/openshift-docs/pulls?q=is%3Apr+author%3AEricPonvelle+is%3Amerged">All 490 of my merged openshift-docs pull requests</a></p>
+  </section>
+
+<!-- Projects: hidden for launch. Restore when there's a link to show.
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <p class="plain">Next up: a small game built in Godot, then ported to pygame, with a write-up of how the migration went and what I'd do differently. <span class="todo">replace with a link once there is something to show</span></p>
+  </section>
+  -->
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <ol class="timeline">
+      <li>
+        <span class="when">2021 to now</span>
+        <p class="role">Principal Technical Writer, promoted from Senior <span class="org">at Red Hat</span></p>
+      </li>
+      <li>
+        <span class="when">2016 to 2021</span>
+        <p class="role">Technical Writer <span class="org">at Stibo Systems</span></p>
+      </li>
+      <li>
+        <span class="when">2014 to 2016</span>
+        <p class="role">UX Instructional Designer <span class="org">at Elavon</span></p>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Eric Ponvelle, Geneva, Illinois.</p>
+  </footer>
+
+</main>
+</body>
+</html>
